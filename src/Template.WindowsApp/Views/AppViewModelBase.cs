@@ -1,8 +1,11 @@
 namespace Template.WindowsApp.Views;
 
+using System.Diagnostics.CodeAnalysis;
+
 using Template.WindowsApp.Helpers.Validations;
 
 [ObservableGeneratorOption(Reactive = true, ViewModel = true)]
+[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
 public abstract class AppViewModelBase :
     ExtendViewModelBase,
     INotifyDataErrorInfo,
@@ -37,7 +40,7 @@ public abstract class AppViewModelBase :
 
     public void Validate(string name)
     {
-        ValidationHelper.Validate(this, name, Errors);
+        ValidationHelper.Validate(this, GetType(), name, Errors);
     }
 
     public IEnumerable GetErrors(string? propertyName) =>

@@ -168,10 +168,9 @@ public sealed partial class App
             window.Activate();
         }
 
-        var navigator = host.Services.GetRequiredService<INavigator>();
-        if ((FindView(args) is { } id) && !Equals(navigator.CurrentViewId, id))
+        if ((FindView(args) is { } id) && (MainWindow?.DataContext is MainWindowViewModel viewModel))
         {
-            await navigator.ForwardAsync(id).ConfigureAwait(true);
+            await viewModel.OpenViewAsync(id).ConfigureAwait(true);
         }
     }
 

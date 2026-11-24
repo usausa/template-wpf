@@ -27,11 +27,14 @@ global using System.Windows.Data;
 global using System.Windows.Input;
 global using System.Windows.Media;
 
+global using BunnyTail.MemberAccessor;
+
 global using Microsoft.Extensions.Logging;
 
 global using Smart;
 global using Smart.Collections.Generic;
 global using Smart.ComponentModel;
+global using Smart.ComponentModel.DataAnnotations;
 global using Smart.Mvvm;
 global using Smart.Mvvm.Collections;
 global using Smart.Mvvm.Messaging;

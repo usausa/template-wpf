@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:s="http://smart/windows"
+             xmlns:behaviors="clr-namespace:Template.WindowsApp.Behaviors"
              xmlns:module="clr-namespace:Template.WindowsApp.Views.Forms"
              mc:Ignorable="d"
              x:Class="Template.WindowsApp.Views.Forms.WizardView"
@@ -323,22 +324,38 @@
                                 <StackPanel Grid.Row="0">
                                     <TextBlock Style="{StaticResource FieldLabelTextBlock}"
                                                Text="Name" />
-                                    <TextBox Style="{StaticResource SampleWideTextBox}"
-                                             Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                                             AutomationProperties.Name="Name" />
-                                    <TextBlock Style="{StaticResource FieldErrorTextBlock}"
-                                               Visibility="{Binding Errors[Name], Converter={s:NullToVisibility Null=Collapsed, NonNull=Visible}}"
-                                               Text="{Binding Errors[Name]}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0"
+                                                 Style="{StaticResource SampleWideTextBox}"
+                                                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="Name" />
+                                        <TextBlock Grid.Column="2"
+                                                   Style="{StaticResource FieldErrorTextBlock}"
+                                                   behaviors:ValidationOption.ErrorMessage="Name" />
+                                    </Grid>
                                 </StackPanel>
                                 <StackPanel Grid.Row="2">
                                     <TextBlock Style="{StaticResource FieldLabelTextBlock}"
                                                Text="Email" />
-                                    <TextBox Style="{StaticResource SampleWideTextBox}"
-                                             Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
-                                             AutomationProperties.Name="Email" />
-                                    <TextBlock Style="{StaticResource FieldErrorTextBlock}"
-                                               Visibility="{Binding Errors[Email], Converter={s:NullToVisibility Null=Collapsed, NonNull=Visible}}"
-                                               Text="{Binding Errors[Email]}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0"
+                                                 Style="{StaticResource SampleWideTextBox}"
+                                                 Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="Email" />
+                                        <TextBlock Grid.Column="2"
+                                                   Style="{StaticResource FieldErrorTextBlock}"
+                                                   behaviors:ValidationOption.ErrorMessage="Email" />
+                                    </Grid>
                                 </StackPanel>
                                 <StackPanel Grid.Row="4">
                                     <TextBlock Style="{StaticResource FieldLabelTextBlock}"

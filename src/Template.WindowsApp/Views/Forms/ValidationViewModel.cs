@@ -4,6 +4,7 @@ using Template.WindowsApp.Helpers.Validations;
 using Template.WindowsApp.Shell;
 
 // ReSharper disable once ClassNeverInstantiated.Global
+[GenerateAccessor]
 public sealed partial class ValidationViewModel : AppViewModelBase, IShellCommandProvider
 {
     [Required(ErrorMessage = "Required")]
@@ -16,7 +17,7 @@ public sealed partial class ValidationViewModel : AppViewModelBase, IShellComman
     [ObservableProperty]
     public partial string Email { get; set; }
 
-    [Compare(nameof(Email), ErrorMessage = "Does not match Email")]
+    [EqualTo(nameof(Email), ErrorMessage = "Does not match Email")]
     [ObservableProperty]
     public partial string ConfirmEmail { get; set; }
 
@@ -94,9 +95,9 @@ public sealed partial class ValidationViewModel : AppViewModelBase, IShellComman
     }
 
     private bool CanSubmit() =>
-        ValidationHelper.IsValid(this, nameof(Name)) &&
-        ValidationHelper.IsValid(this, nameof(FormEmail)) &&
-        ValidationHelper.IsValid(this, nameof(Age));
+        ValidationHelper.IsValid(this, GetType(), nameof(Name)) &&
+        ValidationHelper.IsValid(this, GetType(), nameof(FormEmail)) &&
+        ValidationHelper.IsValid(this, GetType(), nameof(Age));
 
     private void Submit()
     {

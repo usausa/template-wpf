@@ -158,6 +158,83 @@ public sealed class EditableGridViewModelTests
         Assert.Equal(12, reopened.Lines.Count);
     }
 
+    [Fact]
+    public async Task CanCloseWithoutChangesDoesNotAsk()
+    {
+        // Arrange
+        using var database = await TestDatabase.CreateAsync(Time);
+        var dialog = Substitute.For<IDialog>();
+        using var viewModel = MakeViewModel(dialog, new NotificationCenter(Time), database.DataService);
+        viewModel.OnActivated();
+
+        // Act
+        var canClose = await viewModel.CanCloseAsync();
+
+        // Assert
+        Assert.True(canClose);
+        await dialog.DidNotReceive().AskSaveChangesAsync(Arg.Any<string>(), Arg.Any<bool>());
+    }
+
+    [Fact]
+    public async Task CanCloseCanceledKeepsChanges()
+    {
+        // Arrange
+        using var database = await TestDatabase.CreateAsync(Time);
+        var dialog = Substitute.For<IDialog>();
+        dialog.AskSaveChangesAsync(Arg.Any<string>(), Arg.Any<bool>()).Returns(Task.FromResult(SaveChoice.Cancel));
+        using var viewModel = MakeViewModel(dialog, new NotificationCenter(Time), database.DataService);
+        viewModel.OnActivated();
+        viewModel.Lines[2].Quantity = 5;
+
+        // Act
+        var canClose = await viewModel.CanCloseAsync();
+
+        // Assert
+        Assert.False(canClose);
+        Assert.Equal("1 changed", viewModel.Summary);
+    }
+
+    [Fact]
+    public async Task CanCloseDiscardDoesNotSave()
+    {
+        // Arrange
+        using var database = await TestDatabase.CreateAsync(Time);
+        var dialog = Substitute.For<IDialog>();
+        dialog.AskSaveChangesAsync(Arg.Any<string>(), Arg.Any<bool>()).Returns(Task.FromResult(SaveChoice.Discard));
+        using var viewModel = MakeViewModel(dialog, new NotificationCenter(Time), database.DataService);
+        viewModel.OnActivated();
+        var quantity = viewModel.Lines[2].Quantity;
+        viewModel.Lines[2].Quantity = 5;
+
+        // Act
+        var canClose = await viewModel.CanCloseAsync();
+        using var reopened = MakeViewModel(Substitute.For<IDialog>(), new NotificationCenter(Time), database.DataService);
+
+        // Assert
+        Assert.True(canClose);
+        Assert.Equal(quantity, reopened.Lines[2].Quantity);
+    }
+
+    [Fact]
+    public async Task CanCloseSaveWritesLines()
+    {
+        // Arrange
+        using var database = await TestDatabase.CreateAsync(Time);
+        var dialog = Substitute.For<IDialog>();
+        dialog.AskSaveChangesAsync(Arg.Any<string>(), Arg.Any<bool>()).Returns(Task.FromResult(SaveChoice.Save));
+        using var viewModel = MakeViewModel(dialog, new NotificationCenter(Time), database.DataService);
+        viewModel.OnActivated();
+        viewModel.Lines[2].Quantity = 5;
+
+        // Act
+        var canClose = await viewModel.CanCloseAsync();
+        using var reopened = MakeViewModel(Substitute.For<IDialog>(), new NotificationCenter(Time), database.DataService);
+
+        // Assert
+        Assert.True(canClose);
+        Assert.Equal(5, reopened.Lines[2].Quantity);
+    }
+
     private static EditableGridViewModel MakeViewModel(IDialog dialog, NotificationCenter notificationCenter, DataService dataService) =>
         new(Time, dialog, Substitute.For<IClipboard>(), notificationCenter, dataService);
 }

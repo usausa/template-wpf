@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -13,14 +13,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BunnyTail.DependencyInjection" Version="1.0.0" />
+    <PackageReference Include="BunnyTail.DependencyInjection" Version="2.0.0" />
+    <PackageReference Include="BunnyTail.MemberAccessor" Version="2.0.0" />
     <PackageReference Include="BunnyTail.XamlProperty.Wpf" Version="2.0.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.0.0" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
-    <PackageReference Include="Rester" Version="3.0.0" />
+    <PackageReference Include="Rester" Version="3.1.0" />
     <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
     <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Serilog.Extensions.Logging.File" Version="3.0.0" />
@@ -29,17 +30,18 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     <PackageReference Include="System.Reactive" Version="7.0.0" />
     <PackageReference Include="System.Reactive.Wpf" Version="7.0.0" />
-    <PackageReference Include="Usa.Smart.Core" Version="3.0.0" />
+    <PackageReference Include="Usa.Smart.ComponentModel.DataAnnotations" Version="2.0.0" />
+    <PackageReference Include="Usa.Smart.Core" Version="3.2.0" />
     <PackageReference Include="Usa.Smart.Data" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Data.Accessor" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Mapper" Version="1.0.0" />
+    <PackageReference Include="Usa.Smart.Data.Accessor" Version="3.1.0" />
+    <PackageReference Include="Usa.Smart.Mapper" Version="1.1.0" />
     <PackageReference Include="Usa.Smart.Mvvm" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Navigation" Version="3.21.0" />
-    <PackageReference Include="Usa.Smart.Navigation.Extensions.DependencyInjection" Version="3.21.0" />
-    <PackageReference Include="Usa.Smart.Navigation.Windows" Version="3.21.0" />
+    <PackageReference Include="Usa.Smart.Navigation" Version="3.22.0" />
+    <PackageReference Include="Usa.Smart.Navigation.Extensions.DependencyInjection" Version="3.22.0" />
+    <PackageReference Include="Usa.Smart.Navigation.Windows" Version="3.22.0" />
     <PackageReference Include="Usa.Smart.Reactive" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Windows" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Windows.Extensions" Version="3.0.0" />
+    <PackageReference Include="Usa.Smart.Windows" Version="3.1.0" />
+    <PackageReference Include="Usa.Smart.Windows.Extensions" Version="3.1.0" />
   </ItemGroup>
 
   <ItemGroup>

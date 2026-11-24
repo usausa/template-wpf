@@ -253,6 +253,23 @@
            BasedOn="{StaticResource {x:Type TextBox}}">
         <Setter Property="Width" Value="240" />
         <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid>
+                        <AdornedElementPlaceholder />
+                        <Border Height="2"
+                                VerticalAlignment="Bottom"
+                                Background="{DynamicResource SystemFillColorCriticalBrush}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="SampleWideTextBox"
@@ -316,7 +333,8 @@
     <Style x:Key="FieldErrorTextBlock"
            TargetType="{x:Type TextBlock}"
            BasedOn="{StaticResource PageTextBlockBase}">
-        <Setter Property="Margin" Value="0,4,0,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
         <Setter Property="FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
         <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
     </Style>

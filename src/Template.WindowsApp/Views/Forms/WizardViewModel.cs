@@ -41,6 +41,7 @@ public sealed partial class WizardStepItem : ObservableObject
 }
 
 // ReSharper disable once ClassNeverInstantiated.Global
+[GenerateAccessor]
 public sealed partial class WizardViewModel : AppViewModelBase, IShellCommandProvider
 {
     public IReadOnlyList<WizardStepItem> Steps { get; } =
@@ -118,7 +119,7 @@ public sealed partial class WizardViewModel : AppViewModelBase, IShellCommandPro
         Step switch
         {
             WizardStep.Plan => true,
-            WizardStep.Details => ValidationHelper.IsValid(this, nameof(Name)) && ValidationHelper.IsValid(this, nameof(Email)),
+            WizardStep.Details => ValidationHelper.IsValid(this, GetType(), nameof(Name)) && ValidationHelper.IsValid(this, GetType(), nameof(Email)),
             _ => false
         };
 

@@ -815,16 +815,13 @@
     <i:Interaction.Behaviors>
         <behaviors:MouseBackForwardBehavior BackCommand="{Binding GoBackCommand}"
                                             ForwardCommand="{Binding GoForwardCommand}" />
+        <behaviors:ClosingGuardBehavior IsBusy="{Binding BusyState.IsBusy}" />
     </i:Interaction.Behaviors>
 
     <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Closing">
-            <s:CancelEventAction Cancel="{Binding BusyState.IsBusy}" />
-            <i:CallMethodAction IsEnabled="{Binding BusyState.IsBusy, Converter={StaticResource ReverseConverter}}"
-                                MethodName="Save"
-                                TargetObject="{Binding WindowManager}" />
-        </i:EventTrigger>
         <i:EventTrigger EventName="Closed">
+            <i:CallMethodAction MethodName="Save"
+                                TargetObject="{Binding WindowManager}" />
             <s:DataContextDisposeAction />
         </i:EventTrigger>
     </i:Interaction.Triggers>

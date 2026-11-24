@@ -15,6 +15,7 @@ The side bar, the back and forward history, the command palette, the dialogs ins
 | NavigationHistory | Class | Back and forward history | Main window |
 | ShellCommand | Class | One command in the palette (ID, title, category, icon, command, parameter) | 33 page view models, CommandPalette |
 | IShellCommandProvider | Interface | Lets a page add its commands to the palette | 33 page view models, Main window |
+| IClosingGuard | Interface | Asks whether the window can close, so that unsaved changes are saved or discarded first. ClosingGuardBehavior waits for the answer before it closes the window | Main window, Editable grid |
 | CommandPalette | Class | Palette state (open state, search text, candidates, selection) and ordering by recent use and count | Main window |
 | CommandPaletteMove | Enum | Selection moves in the palette (previous, next, previous page, next page) | Main window |
 | CommandCandidate | Class | One candidate row (command and the parts that match the search text) | CommandPalette, Main window |

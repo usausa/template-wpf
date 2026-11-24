@@ -27,7 +27,7 @@ public static partial class EditableGridViewModelMapper
 //--------------------------------------------------------------------------------
 
 // ReSharper disable once ClassNeverInstantiated.Global
-public sealed partial class EditableGridViewModel : AppViewModelBase, IShellCommandProvider, IConfirmRequestAsync
+public sealed partial class EditableGridViewModel : AppViewModelBase, IShellCommandProvider, IConfirmRequestAsync, IClosingGuard
 {
     private static readonly string[] LineSeparators = ["\r\n", "\n"];
 
@@ -120,7 +120,11 @@ public sealed partial class EditableGridViewModel : AppViewModelBase, IShellComm
         Load();
     }
 
-    public async Task<bool> CanNavigateAsync(INavigationContext context)
+    public Task<bool> CanNavigateAsync(INavigationContext context) => CanLeaveAsync();
+
+    public Task<bool> CanCloseAsync() => CanLeaveAsync();
+
+    private async Task<bool> CanLeaveAsync()
     {
         CommitRequest.Request();
         foreach (var line in Lines)

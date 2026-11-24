@@ -8,7 +8,7 @@ using Template.WindowsApp.Views;
 
 // ReSharper disable once ClassNeverInstantiated.Global
 [ObservableGeneratorOption(Reactive = true, ViewModel = true)]
-public sealed partial class MainWindowViewModel : ExtendViewModelBase
+public sealed partial class MainWindowViewModel : ExtendViewModelBase, IClosingGuard
 {
     private readonly NavigationHistory history = new();
 
@@ -85,7 +85,7 @@ public sealed partial class MainWindowViewModel : ExtendViewModelBase
         Taskbar = taskbarManager;
         Palette = new CommandPalette(windowManager.RecentCommands, windowManager.CommandCounts);
 
-        ForwardCommand = MakeAsyncCommand<ViewId>(CommandMode.Simple, x => Equals(Navigator.CurrentViewId, x) ? Task.CompletedTask : Navigator.ForwardAsync(x, new NavigationParameter().WithEffect(EntranceEffect.Name)), _ => !BusyState.IsBusy || IsNavigating);
+        ForwardCommand = MakeAsyncCommand<ViewId>(CommandMode.Simple, ForwardAsync, _ => !BusyState.IsBusy || IsNavigating);
         GoBackCommand = MakeAsyncCommand(CommandMode.Simple, () => MoveAsync(-1), () => history.CanGoBack && CanMove());
         GoForwardCommand = MakeAsyncCommand(CommandMode.Simple, () => MoveAsync(1), () => history.CanGoForward && CanMove());
         ToggleFavoriteCommand = MakeDelegateCommand(CommandMode.Simple, () => IsFavorite = !IsFavorite, () => CanFavorite);
@@ -148,6 +148,12 @@ public sealed partial class MainWindowViewModel : ExtendViewModelBase
         }));
     }
 
+    public Task<bool> CanCloseAsync() =>
+        Navigator.CurrentTarget is IClosingGuard guard ? guard.CanCloseAsync() : Task.FromResult(true);
+
+    public Task OpenViewAsync(ViewId id) =>
+        CanMove() ? ForwardAsync(id) : Task.CompletedTask;
+
     private void UpdateNavigatingBusy()
     {
         if (Navigator.Executing)
@@ -190,6 +196,9 @@ public sealed partial class MainWindowViewModel : ExtendViewModelBase
     }
 
     private bool CanMove() => !BusyState.IsBusy && (Dialogs.Current is null);
+
+    private Task ForwardAsync(ViewId id) =>
+        Navigator.Executing || Equals(Navigator.CurrentViewId, id) ? Task.CompletedTask : Navigator.ForwardAsync(id, new NavigationParameter().WithEffect(EntranceEffect.Name));
 
     private async Task MoveAsync(int offset)
     {
