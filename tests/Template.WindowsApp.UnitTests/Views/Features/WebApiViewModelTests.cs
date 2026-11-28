@@ -179,6 +179,79 @@ public sealed class WebApiViewModelTests
         Assert.Equal(1, viewModel.FailedCount);
     }
 
+    [Fact]
+    public async Task NavigatedDoesNotWaitForResponse()
+    {
+        // Arrange
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var handler = new FakeHttpMessageHandler(async (request, _) =>
+        {
+            await gate.Task;
+            return Respond(request);
+        });
+        using var viewModel = new WebApiViewModel(Time, handler.CreateService());
+        viewModel.OnActivated();
+
+        // Act
+        var navigated = viewModel.OnNavigatedToAsync(Substitute.For<INavigationContext>());
+        var sending = (navigated.IsCompleted, viewModel.IsSending, viewModel.ReloadCommand.CanExecute(null), viewModel.GetCommand.CanExecute(null), viewModel.CancelCommand.CanExecute(null));
+        gate.SetResult();
+        await navigated;
+        await WaitUntilAsync(() => !viewModel.IsSending);
+
+        // Assert
+        Assert.Equal((true, true, false, false, true), sending);
+        Assert.Equal(10, viewModel.Posts.Count);
+        Assert.False(viewModel.CancelCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task CancelStopsRequest()
+    {
+        // Arrange
+        using var handler = new FakeHttpMessageHandler(static async (_, cancel) =>
+        {
+            await Task.Delay(Timeout.Infinite, cancel);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        });
+        using var viewModel = new WebApiViewModel(Time, handler.CreateService());
+        viewModel.OnActivated();
+        viewModel.GetCommand.Execute(null);
+
+        // Act
+        viewModel.CancelCommand.Execute(null);
+        await WaitUntilAsync(() => !viewModel.IsSending);
+
+        // Assert
+        Assert.Contains("Canceled", viewModel.PostResult, StringComparison.Ordinal);
+        Assert.Equal("Canceled", Assert.Single(viewModel.Requests).Status);
+        Assert.True(viewModel.GetCommand.CanExecute(null));
+        Assert.False(viewModel.CancelCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task DisposeCancelsRequest()
+    {
+        // Arrange
+        var token = CancellationToken.None;
+        using var handler = new FakeHttpMessageHandler(async (_, cancel) =>
+        {
+            token = cancel;
+            await Task.Delay(Timeout.Infinite, cancel);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        });
+        var viewModel = new WebApiViewModel(Time, handler.CreateService());
+        viewModel.OnActivated();
+        viewModel.ReloadCommand.Execute(null);
+
+        // Act
+        viewModel.Dispose();
+        await WaitUntilAsync(() => !viewModel.IsSending);
+
+        // Assert
+        Assert.True(token.IsCancellationRequested);
+    }
+
     private static HttpResponseMessage Respond(HttpRequestMessage request)
     {
         var uri = request.RequestUri!;
@@ -208,4 +281,14 @@ public sealed class WebApiViewModelTests
 
     private static string Post(int id) =>
         String.Create(CultureInfo.InvariantCulture, $$"""{"userId":1,"id":{{id}},"title":"Title {{id}}","body":"Body {{id}}"}""");
+
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        while (!condition())
+        {
+            await Task.Delay(10, timeout.Token);
+        }
+    }
 }

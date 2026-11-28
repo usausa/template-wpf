@@ -14,13 +14,18 @@ public sealed class FakeHttpMessageHandler : HttpMessageHandler
 {
     private static readonly Uri BaseAddress = new("https://example.test/");
 
-    private readonly Func<HttpRequestMessage, HttpResponseMessage> responder;
+    private readonly Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> responder;
 
     private readonly List<FakeRequest> requests = [];
 
     public IReadOnlyList<FakeRequest> Requests => requests;
 
     public FakeHttpMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> responder)
+        : this((request, _) => Task.FromResult(responder(request)))
+    {
+    }
+
+    public FakeHttpMessageHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> responder)
     {
         this.responder = responder;
     }
@@ -39,6 +44,6 @@ public sealed class FakeHttpMessageHandler : HttpMessageHandler
     {
         var body = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
         requests.Add(new FakeRequest(request.Method, request.RequestUri!.PathAndQuery, body));
-        return responder(request);
+        return await responder(request, cancellationToken).ConfigureAwait(false);
     }
 }

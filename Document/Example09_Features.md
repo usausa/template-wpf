@@ -17,4 +17,5 @@
 
 - Rester with a named HttpClient (JSONPlaceholder)
 - Paging with X-Total-Count / GET / POST / PUT / PATCH / DELETE
+- Requests that do not block the app: progress bar and Cancel (leaving the page cancels)
 - Request history with status and time

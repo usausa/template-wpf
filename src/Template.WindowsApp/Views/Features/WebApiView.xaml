@@ -20,6 +20,24 @@
             <Setter Property="MinHeight" Value="840" />
         </Style>
 
+        <!-- Sending -->
+
+        <Style x:Key="WebApiSendingProgressBar"
+               TargetType="{x:Type ProgressBar}"
+               BasedOn="{StaticResource {x:Type ProgressBar}}"
+               d:DataContext="{d:DesignInstance Type={x:Type module:WebApiViewModel}}">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Visibility" Value="Hidden" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSending}"
+                             Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="IsIndeterminate" Value="True" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <!-- Posts -->
 
         <Style x:Key="WebApiPostsDataGrid"
@@ -117,6 +135,11 @@
                 <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                            Style="{StaticResource PageDescriptionTextBlock}"
                            Text="Call a public REST API with Rester: page through posts, read one, and send create, update and delete requests." />
+
+                <!-- Sending -->
+                <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                             Style="{StaticResource WebApiSendingProgressBar}"
+                             AutomationProperties.Name="Sending" />
 
                 <!-- Posts -->
                 <Border Grid.Row="2" Grid.Column="0"
@@ -279,6 +302,8 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Style="{StaticResource CardTitleTextBlock}"
@@ -287,6 +312,9 @@
                                            Text="{Binding BaseAddress, StringFormat='Requests to {0}. The server answers with fake results and saves nothing.'}" />
                             </StackPanel>
                             <Button Grid.Column="1"
+                                    Command="{Binding CancelCommand}"
+                                    Content="Cancel" />
+                            <Button Grid.Column="3"
                                     Command="{Binding ClearCommand}"
                                     Content="Clear" />
                         </Grid>
