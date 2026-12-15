@@ -124,6 +124,7 @@ public static partial class ApplicationExtensions
         builder.Services.AddSingleton<IDbProvider>(new DelegateDbProvider(() => new SqliteConnection(connectionString)));
         builder.Services.AddSingleton<IDialect>(new DelegateDialect(
             static ex => ex is SqliteException { SqliteExtendedErrorCode: 1555 or 2067 },
+            static ex => ex is SqliteException { SqliteExtendedErrorCode: 787 },
             static x => Regex.Replace(x, @"[%_\\]", @"\$0")));
         builder.Services.AddDataAccessors();
 

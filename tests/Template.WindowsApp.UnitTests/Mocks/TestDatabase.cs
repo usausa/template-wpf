@@ -25,7 +25,7 @@ public sealed class TestDatabase : IDisposable
         provider = new ServiceCollection()
             .AddSingleton(timeProvider)
             .AddSingleton<IDbProvider>(new DelegateDbProvider(() => new SqliteConnection(connectionString)))
-            .AddSingleton<IDialect>(new DelegateDialect(static ex => ex is SqliteException { SqliteExtendedErrorCode: 1555 or 2067 }, static x => Regex.Replace(x, @"[%_\\]", @"\$0")))
+            .AddSingleton<IDialect>(new DelegateDialect(static ex => ex is SqliteException { SqliteExtendedErrorCode: 1555 or 2067 }, static ex => ex is SqliteException { SqliteExtendedErrorCode: 787 }, static x => Regex.Replace(x, @"[%_\\]", @"\$0")))
             .AddDataAccessors()
             .AddSingleton<DataService>()
             .BuildServiceProvider();
