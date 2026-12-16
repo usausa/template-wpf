@@ -24,6 +24,8 @@ public sealed partial class App
 
     private bool showingError;
 
+    private bool started;
+
     public SingleInstance? SingleInstance { get; init; }
 
     //--------------------------------------------------------------------------------
@@ -56,6 +58,10 @@ public sealed partial class App
         {
             ShowError(ea.Exception);
             ea.Handled = true;
+            if (!started)
+            {
+                Shutdown();
+            }
         };
         AppDomain.CurrentDomain.UnhandledException += (_, ea) => Dispatcher.Invoke(() => ShowError((Exception)ea.ExceptionObject));
         TaskScheduler.UnobservedTaskException += (_, ea) => log.ErrorUnobservedTaskException(ea.Exception);
@@ -109,6 +115,7 @@ public sealed partial class App
         var mainWindow = windowManager.Load();
         mainWindow.Closed += OnMainWindowClosed;
         MainWindow = mainWindow;
+        started = true;
 
         await host.StartAsync().ConfigureAwait(true);
 
