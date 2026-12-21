@@ -2,8 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                    xmlns:s="http://smart/windows"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:s="http://smart/windows"
                     xmlns:controls="clr-namespace:Template.WindowsApp.Controls"
                     xmlns:charts="clr-namespace:Template.WindowsApp.Controls.Charts"
                     xmlns:components="clr-namespace:Template.WindowsApp.Components"
@@ -14,9 +14,9 @@
                     Width="360" Height="260"
                     ResizeMode="NoResize"
                     ShowInTaskbar="False"
+                    ShowIconOnTitleBar="False"
                     Title="Memory"
                     Icon="../../App.ico"
-                    ShowIconOnTitleBar="False"
                     Topmost="True">
 
     <controls:AppWindow.Resources>

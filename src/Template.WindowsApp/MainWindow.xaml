@@ -2,9 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:s="http://smart/windows"
                     xmlns:navigation="http://smart/navigation"
-                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:application="clr-namespace:Template.WindowsApp"
                     xmlns:shell="clr-namespace:Template.WindowsApp.Shell"
                     xmlns:behaviors="clr-namespace:Template.WindowsApp.Behaviors"
@@ -18,10 +18,10 @@
                     s:DataContextResolver.Type="{x:Type application:MainWindowViewModel}"
                     d:DataContext="{d:DesignInstance Type={x:Type application:MainWindowViewModel}}"
                     Width="1280" Height="960" MinWidth="1024" MinHeight="768"
+                    ShowIconOnTitleBar="False"
                     Title="Template"
                     Icon="App.ico"
-                    OverlayContent="{Binding Dialogs.Current}"
-                    ShowIconOnTitleBar="False">
+                    OverlayContent="{Binding Dialogs.Current}">
 
     <controls:AppWindow.Resources>
 

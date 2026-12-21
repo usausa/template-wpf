@@ -2,8 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                    xmlns:s="http://smart/windows"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:s="http://smart/windows"
                     xmlns:controls="clr-namespace:Template.WindowsApp.Controls"
                     xmlns:converters="clr-namespace:Template.WindowsApp.Converters"
                     xmlns:module="clr-namespace:Template.WindowsApp.Views.Platform"
@@ -12,10 +12,10 @@
                     d:DataContext="{d:DesignInstance Type={x:Type module:SampleWindowViewModel}}"
                     Width="560" Height="760" MinWidth="400" MinHeight="300"
                     ShowInTaskbar="{Binding ShowInTaskbar}"
+                    ShowIconOnTitleBar="{Binding ShowIcon}"
                     Title="{Binding Title}"
                     Icon="../../App.ico"
                     IsLocked="{Binding IsLocked}"
-                    ShowIconOnTitleBar="{Binding ShowIcon}"
                     Topmost="{Binding IsTopmost}">
 
     <controls:AppWindow.Resources>
