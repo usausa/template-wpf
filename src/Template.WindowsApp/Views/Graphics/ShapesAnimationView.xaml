@@ -165,7 +165,10 @@
                                           Stroke="{StaticResource ChartBlueBrush}"
                                           StrokeThickness="4"
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                          X1="8" X2="56" Y1="56" Y2="8" />
+                                          X1="8"
+                                          X2="56"
+                                          Y1="56"
+                                          Y2="8" />
                                 </Grid>
                                 <TextBlock Style="{StaticResource ShapesAnimationLabelTextBlock}"
                                            Text="Line" />
@@ -270,7 +273,8 @@
                                 <Slider Style="{StaticResource SampleSlider}"
                                         Value="{Binding Angle}"
                                         Minimum="0" Maximum="360"
-                                        AutomationProperties.Name="Rotate" IsSnapToTickEnabled="True" TickFrequency="1" />
+                                        IsSnapToTickEnabled="True" TickFrequency="1"
+                                        AutomationProperties.Name="Rotate" />
                             </StackPanel>
                             <StackPanel Grid.Row="4">
                                 <TextBlock Style="{StaticResource FieldLabelTextBlock}"
@@ -278,7 +282,8 @@
                                 <Slider Style="{StaticResource SampleSlider}"
                                         Value="{Binding Scale}"
                                         Minimum="0.5" Maximum="2"
-                                        AutomationProperties.Name="Scale" IsSnapToTickEnabled="True" TickFrequency="0.1" />
+                                        IsSnapToTickEnabled="True" TickFrequency="0.1"
+                                        AutomationProperties.Name="Scale" />
                             </StackPanel>
                         </Grid>
                         <TextBlock Style="{StaticResource SampleResultTextBlock}">

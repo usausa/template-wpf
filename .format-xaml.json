@@ -1,37 +1,57 @@
 {
-  "AttributesTolerance": 1,
-  "KeepFirstAttributeOnSameLine": true,
-  "MaxAttributeCharactersPerLine": 0,
-  "MaxAttributesPerLine": 4,
-  "NewlineExemptionElements": "
-    RadialGradientBrush, GradientStop, LinearGradientBrush,
-    ScaleTransform, SkewTransform, RotateTransform, TranslateTransform,
-    Trigger, Condition, Setter",
-  "SeparateByGroups": true,
-  "AttributeIndentation": 0,
-  "AttributeIndentationStyle": 1,
-  "RemoveDesignTimeReferences": false,
-  "EnableAttributeReordering": true,
-  "AttributeOrderingRuleGroups": [
+  "$schema": "https://raw.githubusercontent.com/usausa/vsext-format-xaml/main/schemas/format-xaml.schema.json",
+
+  // Common
+  "indentSize": 4,
+
+  // Elements
+  "indentElements": true,
+  "breakElements": true,
+  "maxBlankLines": null,
+
+  // Attribute wrapping
+  "maxAttributesOnOneLine": 1,
+  "maxAttributesPerLine": 4,
+  "firstAttributeOnSameLine": true,
+  "fillFirstLine": true,
+  "attributeIndent": "align",
+  "maxLineLength": null,
+  "separateMarkupExtensions": true,
+  "noWrapElements": [
+    "RadialGradientBrush", "GradientStop", "LinearGradientBrush", "DropShadowEffect",
+    "ScaleTransform", "SkewTransform", "RotateTransform", "TranslateTransform",
+    "Trigger", "Condition", "Setter"
+  ],
+  "rootElementWrap": "default",
+
+  // Attribute groups and order
+  "attributeGroups": [
+    // XAML
     "xmlns",
     "xmlns:x",
     "xmlns:d",
     "xmlns:mc",
 
+    // .NET APIs
     "xmlns:logging",
 
+    // Smart
     "xmlns:s",
     "xmlns:navigation",
 
+    // Behaviors
     "xmlns:i",
 
+    // Resources
     "xmlns:fonts",
     "xmlns:strings",
 
+    // Application
     "xmlns:application",
     "xmlns:shell",
     "xmlns:diagnostics",
 
+    // UI parts
     "xmlns:animations",
     "xmlns:behaviors",
     "xmlns:controls",
@@ -40,32 +60,40 @@
     "xmlns:effects",
     "xmlns:markup",
 
+    // Domain and logic
     "xmlns:domain",
     "xmlns:enums",
     "xmlns:logic",
     "xmlns:helpers",
     "xmlns:validations",
 
+    // Components and services
     "xmlns:components",
     "xmlns:services",
 
+    // State and settings
     "xmlns:state",
     "xmlns:settings",
 
+    // Models
     "xmlns:models",
     "xmlns:entity",
     "xmlns:sample",
 
+    // Views and modules
     "xmlns:views",
     "xmlns:dialogs",
     "xmlns:forms",
     "xmlns:modules",
     "xmlns:module",
 
+    // Other namespaces
     "xmlns:*",
 
+    // Design-time
     "mc:Ignorable, d:IsDataSource, d:LayoutOverrides, d:IsStaticText",
 
+    // XAML directives
     "x:TypeArguments",
     "x:Class",
     "x:Type",
@@ -73,43 +101,55 @@
     "x:Name, Name",
     "x:Uid, Uid",
 
+    // Behavior key
     "s:Behavior.Key",
 
+    // Style target
     "TargetType, BasedOn",
 
+    // Setter target
     "TargetName",
     "Property",
 
+    // Attached layout
     "Grid.Row, Grid.RowSpan, Grid.Column, Grid.ColumnSpan",
     "Canvas.Left, Canvas.Top, Canvas.Right, Canvas.Bottom",
     "DockPanel.Dock",
 
+    // Data context
     "s:DataContextResolver.*",
     "DataContext",
     "d:DataContext",
 
+    // Style
     "Style",
 
+    // Size
     "RowDefinitions",
     "ColumnDefinitions",
     "Rows, Columns",
     "Width, Height, MinWidth, MinHeight, MaxWidth, MaxHeight",
     "d:DesignWidth, d:DesignHeight",
+
+    // Window
     "ResizeMode",
     "WindowStartupLocation, SizeToContent, ShowInTaskbar",
 
+    // Attached properties
     "controls:*",
     "behaviors:*",
     "s:*",
     "navigation:*",
     "effects:*",
 
+    // Layout
     "Orientation",
     "Margin, Padding",
     "HorizontalAlignment, VerticalAlignment",
     "TextAlignment, HorizontalContentAlignment, VerticalContentAlignment, Panel.ZIndex",
     "TextWrapping, TextTrimming",
 
+    // Items and sources
     "ItemsSource",
     "ItemTemplate",
     "SelectedItem",
@@ -118,9 +158,11 @@
     "Source",
     "Offset",
 
+    // Commands
     "Command, CommandParameter",
     "IsDefault, IsCancel",
 
+    // State
     "IsEnabled",
     "IsChecked",
     "IsOpen",
@@ -130,6 +172,7 @@
     "Focusable, IsTabStop, TabIndex",
     "Cursor",
 
+    // Values
     "Binding",
     "Path, Converter, StringFormat, TargetNullValue",
     "ResourceKey",
@@ -137,6 +180,7 @@
     "Minimum, Maximum",
     "StartPoint, EndPoint",
 
+    // Content
     "Title",
     "Header",
     "Icon",
@@ -146,6 +190,7 @@
     "PlaceholderText",
     "ImageSource",
 
+    // Appearance
     "FontFamily, FontSize, FontWeight, FontStyle",
     "Color, Background, BackgroundColor, Foreground",
     "Brush",
@@ -161,26 +206,34 @@
     "Radius",
     "RadiusX, RadiusY",
 
+    // Animation
     "Storyboard.*, From, To, Duration",
 
+    // Input
     "InputScope",
 
+    // Gauge
     "Speed",
     "GaugeWidth",
 
+    // Toggle switch
     "OnContent, OffContent",
 
+    // Settings card
     "Description",
     "HeaderIcon",
     "Keywords",
     "ContentAlignment",
 
+    // Info bar
     "Message",
     "Severity",
 
+    // Profile tile
     "DisplayName",
     "Role",
 
+    // Tab view
     "TabWidthMode",
     "CloseButtonOverlayMode",
     "AddTabButtonCommand",
@@ -189,52 +242,45 @@
     "ReservedWidth",
     "MoveCommand",
 
+    // Auto suggest box
     "QueryIcon",
     "NoResultsText",
     "QuerySubmittedCommand",
 
+    // Slider
+    "IsSnapToTickEnabled, TickFrequency",
+
+    // Popup
+    "HorizontalOffset, VerticalOffset",
+
+    // Tooltip
     "ToolTip",
 
+    // Others
     "*",
     "*:*",
 
+    // Events
     "Click",
 
-    "TrueValue",
-    "FalseValue",
+    // Converter properties
+    "TrueValue, FalseValue",
     "HandleEmptyString",
     "NullValue",
     "NonNullValue",
     "DefaultValue",
     "Plural, Singular"
   ],
-  "FirstLineAttributes": "",
-  "OrderAttributesByName": true,
-  "PutEndingBracketOnNewLine": false,
-  "RemoveEndingTagOfEmptyElement": true,
-  "SpaceBeforeClosingSlash": true,
-  "RootElementLineBreakRule": 0,
-  "ReorderVSM": 1,
-  "ReorderGridChildren": false,
-  "ReorderCanvasChildren": false,
-  "ReorderSetters": 0,
-  "FormatMarkupExtension": true,
-  "NoNewLineMarkupExtensions": "
-    Binding, TemplateBinding,
-    s:BoolToBrush, s:BoolToColor, s:BoolToText, s:BoolToVisibility,
-    s:ColorBlend,
-    s:CompareToBool, s:CompareToBrush, s:CompareToColor, s:CompareToText, s:CompareToVisibility,
-    s:ContainsToBool, s:ContainsToBrush, s:ContainsToColor, s:ContainsToText, s:ContainsToVisibility,
-    s:FontImage, s:ImageResource,
-    s:IntToBool,
-    s:NullToBool, s:NullToBrush, s:NullToColor, s:NullToText, s:NullToVisibility,
-    s:TextReplace, s:TextToBool",
-  "ThicknessSeparator": 2,
-  "ThicknessAttributes": "
-    Margin, Padding,
-    BorderThickness,
-    ThumbnailClipMargin",
-  "FormatOnSave": true,
-  "CommentPadding": 1,
-  "IndentSize": 4
+  "separateAttributeGroups": true,
+  "separateCatchAllAttributes": true,
+  "sortAttributes": true,
+  "sortAttributesByName": true,
+
+  // Tags
+  "closingBracketOnNewLine": false,
+  "spaceBeforeClosingSlash": true,
+  "collapseEmptyElements": "whitespace",
+
+  // Comments
+  "commentPadding": 1
 }

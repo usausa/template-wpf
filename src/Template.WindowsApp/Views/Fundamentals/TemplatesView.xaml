@@ -174,7 +174,8 @@
                             <ListBox Style="{StaticResource SampleListBox}"
                                      ItemsSource="{Binding Tags}"
                                      SelectedItem="{Binding SelectedTag}"
-                                     AutomationProperties.Name="Tags" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                     AutomationProperties.Name="Tags"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                 <ListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel />

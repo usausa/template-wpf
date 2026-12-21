@@ -147,7 +147,8 @@
                      Style="{StaticResource SettingsPageListBox}"
                      AutomationProperties.Name="Settings pages"
                      ItemContainerStyle="{StaticResource SettingsPageListBoxItem}"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
                      SelectedValue="{Binding SelectedPage}"
                      SelectedValuePath="Tag">
                 <ListBox.ItemsPanel>

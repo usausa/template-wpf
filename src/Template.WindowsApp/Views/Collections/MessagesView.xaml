@@ -31,8 +31,7 @@
 
         <s:CompareToBoolConverter x:Key="NarrowConverter"
                                   Expression="{x:Static s:CompareExpressions.LessThan}"
-                                  TrueValue="True"
-                                  FalseValue="False" />
+                                  TrueValue="True" FalseValue="False" />
 
         <!-- Layout -->
 

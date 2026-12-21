@@ -179,7 +179,8 @@
                                       Style="{StaticResource LiveDataRateComboBox}"
                                       ItemsSource="{Binding Rates}"
                                       SelectedItem="{Binding SelectedRate}"
-                                      AutomationProperties.Name="Updates per second" ItemStringFormat="N0" />
+                                      AutomationProperties.Name="Updates per second"
+                                      ItemStringFormat="N0" />
                         </Grid>
                         <Grid Grid.Column="2"
                               Style="{StaticResource LiveDataOptionGrid}">

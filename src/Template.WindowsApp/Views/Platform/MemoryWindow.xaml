@@ -16,7 +16,8 @@
                     ShowInTaskbar="False"
                     Title="Memory"
                     Icon="../../App.ico"
-                    ShowIconOnTitleBar="False" Topmost="True">
+                    ShowIconOnTitleBar="False"
+                    Topmost="True">
 
     <controls:AppWindow.Resources>
 

@@ -176,7 +176,8 @@
                     <TextBox Style="{StaticResource TabsDocumentTextBox}"
                              VerticalScrollBarVisibility="Auto"
                              Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
-                             AcceptsReturn="True" AutomationProperties.Name="Document text" />
+                             AcceptsReturn="True"
+                             AutomationProperties.Name="Document text" />
                 </DataTemplate>
             </controls:TabView.ContentTemplate>
         </controls:TabView>

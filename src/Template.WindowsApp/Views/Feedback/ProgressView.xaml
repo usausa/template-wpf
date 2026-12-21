@@ -88,7 +88,8 @@
                                     Style="{StaticResource ProgressSampleSlider}"
                                     Value="{Binding Value}"
                                     Minimum="0" Maximum="100"
-                                    AutomationProperties.Name="Value" IsSnapToTickEnabled="True" TickFrequency="1" />
+                                    IsSnapToTickEnabled="True" TickFrequency="1"
+                                    AutomationProperties.Name="Value" />
                         </Grid>
                         <TextBlock Style="{StaticResource SampleResultTextBlock}"
                                    Text="{Binding Value, StringFormat='Value: {0}'}" />

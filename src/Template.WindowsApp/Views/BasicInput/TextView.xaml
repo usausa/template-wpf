@@ -173,7 +173,8 @@
                         <StackPanel Style="{StaticResource SampleStack}">
                             <PasswordBox x:Name="PasswordInput"
                                          Style="{StaticResource TextPasswordBox}"
-                                         behaviors:PasswordBoxOption.IsCapsLockWarningEnabled="True" behaviors:PasswordBoxOption.IsRevealButtonEnabled="True"
+                                         behaviors:PasswordBoxOption.IsCapsLockWarningEnabled="True"
+                                         behaviors:PasswordBoxOption.IsRevealButtonEnabled="True"
                                          AutomationProperties.Name="Password">
                                 <i:Interaction.Triggers>
                                     <s:EventRequestTrigger Request="{Binding ClearPasswordRequest}">
@@ -205,7 +206,8 @@
                         <StackPanel Style="{StaticResource SampleStack}">
                             <TextBox Style="{StaticResource TextMultiLineTextBox}"
                                      Text="{Binding MultiLineText, UpdateSourceTrigger=PropertyChanged}"
-                                     AcceptsReturn="True" AutomationProperties.Name="Multi-line text" />
+                                     AcceptsReturn="True"
+                                     AutomationProperties.Name="Multi-line text" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource SampleResultTextBlock}"
                                    Text="{Binding LineCount, StringFormat='Lines: {0}'}" />
@@ -242,7 +244,8 @@
                         <StackPanel Style="{StaticResource SampleStack}">
                             <TextBox Style="{StaticResource SampleWideTextBox}"
                                      Text="This text is read-only."
-                                     AutomationProperties.Name="Read-only text" IsReadOnly="True" />
+                                     AutomationProperties.Name="Read-only text"
+                                     IsReadOnly="True" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -347,7 +350,8 @@
                                      AutomationProperties.Name="Phone number">
                                 <i:Interaction.Behaviors>
                                     <s:MaskedTextBehavior Value="{Binding PhoneNumber}"
-                                                          IncludeLiterals="False" Mask="000-0000-0000" />
+                                                          IncludeLiterals="False"
+                                                          Mask="000-0000-0000" />
                                 </i:Interaction.Behaviors>
                             </TextBox>
                         </StackPanel>

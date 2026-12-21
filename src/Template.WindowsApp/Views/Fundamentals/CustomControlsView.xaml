@@ -139,7 +139,8 @@
                                    Text="Add a property to a control from outside, like the placeholder of this box." />
                         <StackPanel Style="{StaticResource SampleStack}">
                             <TextBox Style="{StaticResource SampleTextBox}"
-                                     behaviors:TextBoxOption.AllowedCharacters="[0-9-]" behaviors:TextBoxOption.PlaceholderText="Postal code"
+                                     behaviors:TextBoxOption.AllowedCharacters="[0-9-]"
+                                     behaviors:TextBoxOption.PlaceholderText="Postal code"
                                      Text="{Binding PostalCode, UpdateSourceTrigger=PropertyChanged}"
                                      AutomationProperties.Name="Postal code" />
                         </StackPanel>

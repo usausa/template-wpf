@@ -291,9 +291,15 @@
                     <DataGrid Grid.Row="2"
                               ItemsSource="{Binding Items}"
                               SelectionMode="Single"
-                              AutoGenerateColumns="False" AutomationProperties.Name="Servers" CanUserAddRows="False" CanUserDeleteRows="False"
+                              AutoGenerateColumns="False"
+                              AutomationProperties.Name="Servers"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
                               CellStyle="{StaticResource GridVisualsServerCell}"
-                              HeadersVisibility="Column" IsReadOnly="True" MinRowHeight="40" RowDetailsVisibilityMode="VisibleWhenSelected"
+                              HeadersVisibility="Column"
+                              IsReadOnly="True"
+                              MinRowHeight="40"
+                              RowDetailsVisibilityMode="VisibleWhenSelected"
                               SelectionUnit="FullRow">
                         <i:Interaction.Behaviors>
                             <behaviors:DataGridSortBehavior Sort="{Binding Sort}" />

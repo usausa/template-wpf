@@ -85,7 +85,8 @@
                           Style="{StaticResource SampleComboBox}"
                           ItemsSource="{Binding Categories}"
                           SelectedItem="{Binding SelectedCategory}"
-                          AutomationProperties.Name="Category" DisplayMemberPath="Title"
+                          AutomationProperties.Name="Category"
+                          DisplayMemberPath="Title"
                           ItemContainerStyle="{StaticResource ColorsCategoryComboBoxItem}" />
                 <TextBlock Grid.Column="2"
                            Style="{StaticResource ColorsCopiedTextBlock}"

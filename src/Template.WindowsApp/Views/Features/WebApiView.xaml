@@ -160,10 +160,14 @@
                                       ItemsSource="{Binding Posts}"
                                       SelectedItem="{Binding SelectedPost}"
                                       SelectionMode="Single"
-                                      AutoGenerateColumns="False" AutomationProperties.Name="Posts" CanUserAddRows="False" CanUserDeleteRows="False"
+                                      AutoGenerateColumns="False"
+                                      AutomationProperties.Name="Posts"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
                                       CanUserSortColumns="False"
                                       CellStyle="{StaticResource DataGridCell}"
-                                      HeadersVisibility="Column" IsReadOnly="True">
+                                      HeadersVisibility="Column"
+                                      IsReadOnly="True">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Width="64"
                                                         Binding="{Binding Id}"
@@ -289,7 +293,8 @@
                                      Style="{StaticResource WebApiBodyTextBox}"
                                      VerticalScrollBarVisibility="Auto"
                                      Text="{Binding Body, UpdateSourceTrigger=PropertyChanged}"
-                                     AcceptsReturn="True" AutomationProperties.Name="Body" />
+                                     AcceptsReturn="True"
+                                     AutomationProperties.Name="Body" />
                         </Grid>
                     </DockPanel>
                 </Border>
@@ -321,10 +326,14 @@
                         <DataGrid Style="{StaticResource WebApiRequestsDataGrid}"
                                   ItemsSource="{Binding Requests}"
                                   SelectionMode="Single"
-                                  AutoGenerateColumns="False" AutomationProperties.Name="Requests" CanUserAddRows="False" CanUserDeleteRows="False"
+                                  AutoGenerateColumns="False"
+                                  AutomationProperties.Name="Requests"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
                                   CanUserSortColumns="False"
                                   CellStyle="{StaticResource DataGridCell}"
-                                  HeadersVisibility="Column" IsReadOnly="True">
+                                  HeadersVisibility="Column"
+                                  IsReadOnly="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Width="96"
                                                     Binding="{Binding Time, StringFormat=HH:mm:ss}"

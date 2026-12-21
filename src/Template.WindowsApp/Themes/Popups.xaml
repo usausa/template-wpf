@@ -35,7 +35,8 @@
                                       CanContentScroll="True">
                             <StackPanel Orientation="Vertical"
                                         ClipToBounds="True"
-                                        IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                        IsItemsHost="True"
+                                        KeyboardNavigation.DirectionalNavigation="Cycle" />
                         </ScrollViewer>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -91,7 +92,8 @@
                                       Grid.Column="1"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="Center"
-                                      ContentSource="Header" RecognizesAccessKey="True"
+                                      ContentSource="Header"
+                                      RecognizesAccessKey="True"
                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                       TextElement.Foreground="{TemplateBinding Foreground}" />
                 </Grid>
@@ -99,9 +101,11 @@
                        Grid.Row="1" Grid.Column="0"
                        IsOpen="{TemplateBinding IsSubmenuOpen}"
                        Focusable="False"
-                       AllowsTransparency="True" HorizontalOffset="-12" Placement="Bottom"
+                       HorizontalOffset="-12" VerticalOffset="1"
+                       AllowsTransparency="True"
+                       Placement="Bottom"
                        PlacementTarget="{Binding ElementName=Border}"
-                       PopupAnimation="None" VerticalOffset="1">
+                       PopupAnimation="None">
                     <Grid>
                         <Border x:Name="SubmenuBorder"
                                 Margin="12,0,12,18" Padding="0,3,0,3"
@@ -117,13 +121,14 @@
                                           CanContentScroll="True">
                                 <Grid>
                                     <ItemsPresenter x:Name="ItemsPresenter"
-                                                    Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle"
+                                                    Grid.IsSharedSizeScope="True"
+                                                    KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                    KeyboardNavigation.TabNavigation="Cycle"
                                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                 </Grid>
                             </ScrollViewer>
                             <Border.Effect>
-                                <DropShadowEffect Opacity="0.25"
-                                                  BlurRadius="20" Direction="270" ShadowDepth="6" />
+                                <DropShadowEffect Opacity="0.25" BlurRadius="20" Direction="270" ShadowDepth="6" />
                             </Border.Effect>
                         </Border>
                     </Grid>
@@ -188,7 +193,8 @@
                                   Grid.Column="1"
                                   Margin="{TemplateBinding Padding}"
                                   VerticalAlignment="Center"
-                                  ContentSource="Header" RecognizesAccessKey="True"
+                                  ContentSource="Header"
+                                  RecognizesAccessKey="True"
                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                   TextElement.Foreground="{TemplateBinding Foreground}" />
             </Grid>
@@ -257,7 +263,8 @@
                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                 <ContentPresenter Grid.Column="2"
                                   Margin="{TemplateBinding Padding}"
-                                  ContentSource="Header" RecognizesAccessKey="True"
+                                  ContentSource="Header"
+                                  RecognizesAccessKey="True"
                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                   TextElement.Foreground="{TemplateBinding Foreground}" />
                 <TextBlock x:Name="InputGestureText"
@@ -327,7 +334,8 @@
                     <ContentPresenter x:Name="HeaderHost"
                                       Grid.Column="1"
                                       Margin="{TemplateBinding Padding}"
-                                      ContentSource="Header" RecognizesAccessKey="True"
+                                      ContentSource="Header"
+                                      RecognizesAccessKey="True"
                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     <Grid Grid.Column="2">
                         <TextBlock x:Name="Chevron"
@@ -343,9 +351,11 @@
                    Grid.Row="1"
                    IsOpen="{TemplateBinding IsSubmenuOpen}"
                    Focusable="False"
-                   AllowsTransparency="True" Placement="Right"
+                   VerticalOffset="-20"
+                   AllowsTransparency="True"
+                   Placement="Right"
                    PlacementTarget="{Binding ElementName=MenuItemContent}"
-                   PopupAnimation="None" VerticalOffset="-20">
+                   PopupAnimation="None">
                 <Grid>
                     <Border x:Name="SubmenuBorder"
                             Margin="12,10,12,18" Padding="0,3,0,3"
@@ -360,12 +370,13 @@
                         <ScrollViewer Style="{DynamicResource MenuItemScrollViewerStyle}"
                                       CanContentScroll="True">
                             <ItemsPresenter x:Name="ItemsPresenter"
-                                            Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle"
+                                            Grid.IsSharedSizeScope="True"
+                                            KeyboardNavigation.DirectionalNavigation="Cycle"
+                                            KeyboardNavigation.TabNavigation="Cycle"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </ScrollViewer>
                         <Border.Effect>
-                            <DropShadowEffect Opacity="0.5"
-                                              BlurRadius="20" Direction="270" ShadowDepth="6" />
+                            <DropShadowEffect Opacity="0.5" BlurRadius="20" Direction="270" ShadowDepth="6" />
                         </Border.Effect>
                     </Border>
                 </Grid>
@@ -498,7 +509,10 @@
                                 <Popup x:Name="OverflowPopup"
                                        IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                        Focusable="False"
-                                       AllowsTransparency="True" Placement="Bottom" PopupAnimation="Slide" StaysOpen="False">
+                                       AllowsTransparency="True"
+                                       Placement="Bottom"
+                                       PopupAnimation="Slide"
+                                       StaysOpen="False">
                                     <Border x:Name="DropDownBorder"
                                             Margin="12,0,12,18" Padding="0,3,0,3"
                                             BorderBrush="{DynamicResource MenuBorderColorDefaultBrush}"
@@ -512,7 +526,9 @@
                                                               Margin="0"
                                                               Focusable="True"
                                                               FocusVisualStyle="{x:Null}"
-                                                              KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" WrapWidth="200" />
+                                                              KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                              KeyboardNavigation.TabNavigation="Cycle"
+                                                              WrapWidth="200" />
                                     </Border>
                                 </Popup>
                             </ToggleButton>
@@ -567,9 +583,7 @@
                             CornerRadius="{DynamicResource OverlayCornerRadius}"
                             SnapsToDevicePixels="True">
                         <Border.Effect>
-                            <DropShadowEffect Color="#202020"
-                                              Opacity="0.4"
-                                              BlurRadius="30" Direction="0" ShadowDepth="0" />
+                            <DropShadowEffect Color="#202020" Opacity="0.4" BlurRadius="30" Direction="0" ShadowDepth="0" />
                         </Border.Effect>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

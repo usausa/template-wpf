@@ -92,7 +92,10 @@
                     <!-- Products -->
                     <DataGrid Grid.Row="2"
                               ItemsSource="{Binding Items}"
-                              AutoGenerateColumns="False" AutomationProperties.Name="Products" CanUserAddRows="False" CanUserDeleteRows="False"
+                              AutoGenerateColumns="False"
+                              AutomationProperties.Name="Products"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
                               CellStyle="{StaticResource DataGridCell}"
                               FrozenColumnCount="{Binding FrozenColumnCount}"
                               HeadersVisibility="Column">
@@ -138,7 +141,8 @@
                             <DataGridTextColumn Width="110"
                                                 Binding="{Binding Updated, Converter={StaticResource CurrentCultureFormatConverter}, ConverterParameter=d}"
                                                 Header="Updated"
-                                                IsReadOnly="True" SortMemberPath="Updated" />
+                                                IsReadOnly="True"
+                                                SortMemberPath="Updated" />
                             <DataGridCheckBoxColumn Width="72"
                                                     Binding="{Binding IsActive}"
                                                     Header="Active" />

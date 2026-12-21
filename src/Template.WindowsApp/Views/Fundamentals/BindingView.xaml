@@ -111,7 +111,8 @@
                                     Style="{StaticResource SampleSlider}"
                                     Value="40"
                                     Minimum="0" Maximum="100"
-                                    AutomationProperties.Name="Source value" IsSnapToTickEnabled="True" TickFrequency="1" />
+                                    IsSnapToTickEnabled="True" TickFrequency="1"
+                                    AutomationProperties.Name="Source value" />
                             <ProgressBar Grid.Row="2"
                                          Style="{StaticResource BindingProgressBar}"
                                          Value="{Binding Value, ElementName=SourceSlider}"

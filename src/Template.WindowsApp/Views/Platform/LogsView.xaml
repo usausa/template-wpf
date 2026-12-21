@@ -195,10 +195,14 @@
                           ItemsSource="{Binding Items}"
                           SelectedItem="{Binding SelectedEntry}"
                           SelectionMode="Single"
-                          AutoGenerateColumns="False" AutomationProperties.Name="Log entries" CanUserAddRows="False" CanUserDeleteRows="False"
+                          AutoGenerateColumns="False"
+                          AutomationProperties.Name="Log entries"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
                           CanUserSortColumns="False"
                           CellStyle="{StaticResource LogsCell}"
-                          HeadersVisibility="Column" IsReadOnly="True">
+                          HeadersVisibility="Column"
+                          IsReadOnly="True">
                     <i:Interaction.Behaviors>
                         <behaviors:AutoScrollBehavior IsEnabled="{Binding AutoScroll}" />
                     </i:Interaction.Behaviors>
@@ -238,7 +242,8 @@
                          Style="{StaticResource LogsDetailsTextBox}"
                          VerticalScrollBarVisibility="Auto"
                          Text="{Binding Details, Mode=OneWay}"
-                         AutomationProperties.Name="Details" IsReadOnly="True" />
+                         AutomationProperties.Name="Details"
+                         IsReadOnly="True" />
 
             </Grid>
         </Border>

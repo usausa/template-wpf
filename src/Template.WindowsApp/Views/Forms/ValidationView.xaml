@@ -18,8 +18,7 @@
         <!-- Converter -->
 
         <s:BoolToVisibilityConverter x:Key="ErrorVisibilityConverter"
-                                     TrueValue="Visible"
-                                     FalseValue="Collapsed" />
+                                     TrueValue="Visible" FalseValue="Collapsed" />
 
     </UserControl.Resources>
 
@@ -74,11 +73,13 @@
                                              AutomationProperties.Name="Text1">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="GotFocus">
-                                                <s:CallMethodAction MethodName="ClearErrors" MethodParameter="Text1"
+                                                <s:CallMethodAction MethodName="ClearErrors"
+                                                                    MethodParameter="Text1"
                                                                     TargetObject="{Binding Errors}" />
                                             </i:EventTrigger>
                                             <i:EventTrigger EventName="LostFocus">
-                                                <s:CallMethodAction MethodName="Validate" MethodParameter="Text1"
+                                                <s:CallMethodAction MethodName="Validate"
+                                                                    MethodParameter="Text1"
                                                                     TargetObject="{Binding}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>

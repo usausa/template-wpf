@@ -55,8 +55,7 @@
     <controls:AppWindow.ResizeMode>
         <Binding Path="IsResizable">
             <Binding.Converter>
-                <converters:BoolToResizeModeConverter TrueValue="CanResize"
-                                                      FalseValue="CanMinimize" />
+                <converters:BoolToResizeModeConverter TrueValue="CanResize" FalseValue="CanMinimize" />
             </Binding.Converter>
         </Binding>
     </controls:AppWindow.ResizeMode>

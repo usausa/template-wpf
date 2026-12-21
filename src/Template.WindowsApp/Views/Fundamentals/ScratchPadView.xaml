@@ -118,7 +118,9 @@
             <TextBox Grid.Column="0"
                      Style="{StaticResource ScratchPadXamlTextBox}"
                      Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
-                     AcceptsReturn="True" AcceptsTab="True" AutomationProperties.Name="XAML" />
+                     AcceptsReturn="True"
+                     AcceptsTab="True"
+                     AutomationProperties.Name="XAML" />
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

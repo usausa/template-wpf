@@ -185,7 +185,8 @@
                                            Text="Left" />
                             </Border>
                             <GridSplitter Grid.Column="1"
-                                          AutomationProperties.Name="Splitter" ResizeBehavior="PreviousAndNext" />
+                                          AutomationProperties.Name="Splitter"
+                                          ResizeBehavior="PreviousAndNext" />
                             <Border Grid.Column="2"
                                     Style="{StaticResource ContainersPaneBorder}">
                                 <TextBlock Style="{StaticResource ContainersPaneTextBlock}"

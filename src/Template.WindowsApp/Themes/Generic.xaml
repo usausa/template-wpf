@@ -213,7 +213,10 @@
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
                 <WindowChrome CornerRadius="0"
-                              CaptionHeight="48" GlassFrameThickness="0,0,0,1" NonClientFrameEdges="None" ResizeBorderThickness="6"
+                              CaptionHeight="48"
+                              GlassFrameThickness="0,0,0,1"
+                              NonClientFrameEdges="None"
+                              ResizeBorderThickness="6"
                               UseAeroCaptionButtons="False" />
             </Setter.Value>
         </Setter>
@@ -288,7 +291,9 @@
 
                             <Grid x:Name="OverlayRoot"
                                   Grid.Row="0" Grid.RowSpan="2"
-                                  KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle">
+                                  KeyboardNavigation.ControlTabNavigation="Cycle"
+                                  KeyboardNavigation.DirectionalNavigation="Contained"
+                                  KeyboardNavigation.TabNavigation="Cycle">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="48" />
                                     <RowDefinition Height="*" />
@@ -720,9 +725,11 @@
                             </Grid>
                         </ToggleButton>
                         <Popup IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                               AllowsTransparency="True" Placement="Bottom"
+                               VerticalOffset="4"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
                                PlacementTarget="{Binding ElementName=PART_ToggleButton}"
-                               StaysOpen="False" VerticalOffset="4">
+                               StaysOpen="False">
                             <Border Width="{Binding ActualWidth, ElementName=PART_ToggleButton}"
                                     Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}"
                                     BorderBrush="{DynamicResource FlyoutBorderBrush}"
@@ -1044,7 +1051,8 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Local">
+                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                KeyboardNavigation.TabNavigation="Local">
                             <ContentPresenter x:Name="PART_SelectedContentHost"
                                               ContentSource="SelectedContent" />
                         </Border>
@@ -1234,7 +1242,8 @@
                                 AutomationProperties.Name="Search" />
                         <Popup x:Name="PART_Popup"
                                IsOpen="{Binding IsSuggestionListOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                               AllowsTransparency="True" Placement="Bottom"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
                                PlacementTarget="{Binding ElementName=PART_TextBox}">
                             <Border Width="{Binding ActualWidth, ElementName=PART_TextBox}"
                                     Background="{DynamicResource FlyoutBackground}"

@@ -206,7 +206,8 @@
                                    Text="Minutes go up in steps of 15." />
                         <StackPanel Style="{StaticResource SampleStack}">
                             <controls:TimePicker Style="{StaticResource DateTimeTimePicker}"
-                                                 AutomationProperties.Name="Step time" MinuteIncrement="15"
+                                                 AutomationProperties.Name="Step time"
+                                                 MinuteIncrement="15"
                                                  SelectedTime="{Binding StepTime}" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource SampleResultTextBlock}"

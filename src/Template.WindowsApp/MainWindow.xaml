@@ -964,7 +964,8 @@
                     </StackPanel>
                 </DataTemplate>
             </Border.Resources>
-            <Grid KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once">
+            <Grid KeyboardNavigation.DirectionalNavigation="Cycle"
+                  KeyboardNavigation.TabNavigation="Once">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
@@ -1020,9 +1021,11 @@
         <Popup x:Name="NotificationsPopup"
                Grid.Column="0"
                IsOpen="{Binding IsNotificationsOpen}"
-               AllowsTransparency="True" HorizontalOffset="-312" Placement="Bottom"
+               HorizontalOffset="-312" VerticalOffset="4"
+               AllowsTransparency="True"
+               Placement="Bottom"
                PlacementTarget="{Binding ElementName=NotificationsButton}"
-               StaysOpen="False" VerticalOffset="4">
+               StaysOpen="False">
             <Border Style="{StaticResource NotificationFlyoutBorder}">
                 <StackPanel>
                     <Grid Style="{StaticResource NotificationHeaderGrid}">
@@ -1056,9 +1059,11 @@
 
         <Popup Grid.Column="0"
                IsOpen="{Binding Palette.IsOpen}"
-               AllowsTransparency="True" Placement="Bottom"
+               VerticalOffset="-40"
+               AllowsTransparency="True"
+               Placement="Bottom"
                PlacementTarget="{Binding ElementName=PaletteAnchor}"
-               StaysOpen="False" VerticalOffset="-40">
+               StaysOpen="False">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Opened">
                     <s:SetFocusAction TargetObject="{Binding ElementName=CommandText}" />

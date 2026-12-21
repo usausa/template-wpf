@@ -64,7 +64,8 @@
                     <ListView Grid.Row="2"
                               ItemsSource="{Binding Customers}"
                               SelectedItem="{Binding SelectedCustomer}"
-                              AutomationProperties.Name="Customers" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                              AutomationProperties.Name="Customers"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListView.View>
                             <GridView>
                                 <GridViewColumn Width="140"

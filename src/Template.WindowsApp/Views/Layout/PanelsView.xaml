@@ -226,7 +226,8 @@
                                     Style="{StaticResource SampleSlider}"
                                     Value="{Binding WrapWidth}"
                                     Minimum="200" Maximum="480"
-                                    AutomationProperties.Name="Width" IsSnapToTickEnabled="True" TickFrequency="10" />
+                                    IsSnapToTickEnabled="True" TickFrequency="10"
+                                    AutomationProperties.Name="Width" />
                             <ItemsControl Grid.Row="2"
                                           Style="{StaticResource PanelsItemsControl}"
                                           Width="{Binding WrapWidth}"
@@ -300,7 +301,8 @@
                                     Style="{StaticResource SampleSlider}"
                                     Value="{Binding Columns}"
                                     Minimum="1" Maximum="4"
-                                    AutomationProperties.Name="Columns" IsSnapToTickEnabled="True" TickFrequency="1" />
+                                    IsSnapToTickEnabled="True" TickFrequency="1"
+                                    AutomationProperties.Name="Columns" />
                             <ItemsControl Grid.Row="2"
                                           ItemsSource="{Binding GridItems}"
                                           ItemTemplate="{StaticResource FillBoxTemplate}"
