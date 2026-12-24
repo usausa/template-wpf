@@ -151,9 +151,9 @@
                     <!-- List -->
                     <ListBox Grid.Row="4"
                              ItemsSource="{Binding Items}"
+                             ItemContainerStyle="{StaticResource IconsListBoxItem}"
                              SelectedItem="{Binding SelectedIcon}"
                              AutomationProperties.Name="Icons"
-                             ItemContainerStyle="{StaticResource IconsListBoxItem}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ContextMenu>
                             <ContextMenu>

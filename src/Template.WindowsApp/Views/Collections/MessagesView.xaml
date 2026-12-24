@@ -1234,10 +1234,10 @@
                         Style="{StaticResource MessagesListPaneBorder}">
                     <ListBox Style="{StaticResource MessagesConversationListBox}"
                              ItemsSource="{Binding Source={StaticResource ConversationSource}}"
+                             ItemContainerStyle="{StaticResource MessagesConversationListBoxItem}"
                              ItemTemplate="{StaticResource ConversationTemplate}"
                              SelectedItem="{Binding Selected}"
                              AutomationProperties.Name="Conversations"
-                             ItemContainerStyle="{StaticResource MessagesConversationListBoxItem}"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.GroupStyle>
                             <GroupStyle ContainerStyle="{StaticResource MessagesGroupItem}"

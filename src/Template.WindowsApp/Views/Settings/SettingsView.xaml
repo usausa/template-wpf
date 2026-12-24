@@ -145,8 +145,8 @@
             <!-- Pages -->
             <ListBox Grid.Row="4"
                      Style="{StaticResource SettingsPageListBox}"
-                     AutomationProperties.Name="Settings pages"
                      ItemContainerStyle="{StaticResource SettingsPageListBoxItem}"
+                     AutomationProperties.Name="Settings pages"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      ScrollViewer.VerticalScrollBarVisibility="Disabled"
                      SelectedValue="{Binding SelectedPage}"

@@ -84,10 +84,10 @@
                 <ComboBox Grid.Column="0"
                           Style="{StaticResource SampleComboBox}"
                           ItemsSource="{Binding Categories}"
+                          ItemContainerStyle="{StaticResource ColorsCategoryComboBoxItem}"
                           SelectedItem="{Binding SelectedCategory}"
                           AutomationProperties.Name="Category"
-                          DisplayMemberPath="Title"
-                          ItemContainerStyle="{StaticResource ColorsCategoryComboBoxItem}" />
+                          DisplayMemberPath="Title" />
                 <TextBlock Grid.Column="2"
                            Style="{StaticResource ColorsCopiedTextBlock}"
                            Text="{Binding Copied, StringFormat='Copied: {0}', TargetNullValue='Copied: -'}" />

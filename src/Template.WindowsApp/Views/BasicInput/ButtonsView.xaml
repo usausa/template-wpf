@@ -180,19 +180,19 @@
                                     <ContextMenu>
                                         <MenuItem Command="{Binding SortByCommand}"
                                                   CommandParameter="Name"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Name}"
-                                                  Header="Name"
-                                                  IsCheckable="True" />
+                                                  Header="Name" />
                                         <MenuItem Command="{Binding SortByCommand}"
                                                   CommandParameter="Date"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Date}"
-                                                  Header="Date"
-                                                  IsCheckable="True" />
+                                                  Header="Date" />
                                         <MenuItem Command="{Binding SortByCommand}"
                                                   CommandParameter="Size"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Size}"
-                                                  Header="Size"
-                                                  IsCheckable="True" />
+                                                  Header="Size" />
                                     </ContextMenu>
                                 </controls:DropDownButton.ContextMenu>
                             </controls:DropDownButton>

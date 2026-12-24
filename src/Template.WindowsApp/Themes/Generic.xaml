@@ -1254,11 +1254,11 @@
                                              MaxHeight="320"
                                              Padding="0"
                                              ItemsSource="{TemplateBinding ItemsSource}"
+                                             ItemContainerStyle="{StaticResource AutoSuggestBoxItem}"
                                              ItemTemplate="{TemplateBinding ItemTemplate}"
                                              Focusable="False"
                                              Background="Transparent"
                                              BorderThickness="0"
-                                             ItemContainerStyle="{StaticResource AutoSuggestBoxItem}"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                         <ListBox.ItemsPanel>
                                             <ItemsPanelTemplate>

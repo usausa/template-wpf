@@ -155,13 +155,13 @@
         <!-- Documents -->
         <controls:TabView Grid.Row="4"
                           ItemsSource="{Binding Documents}"
+                          ItemContainerStyle="{StaticResource TabsTabViewItem}"
                           SelectedItem="{Binding SelectedDocument}"
                           TabWidthMode="{Binding WidthMode}"
                           CloseButtonOverlayMode="{Binding CloseButtonMode}"
                           AddTabButtonCommand="{Binding AddCommand}"
                           CloseTabCommand="{Binding CloseCommand}"
-                          AutomationProperties.Name="Documents"
-                          ItemContainerStyle="{StaticResource TabsTabViewItem}">
+                          AutomationProperties.Name="Documents">
             <i:Interaction.Behaviors>
                 <behaviors:TabReorderBehavior MoveCommand="{Binding MoveCommand}" />
             </i:Interaction.Behaviors>

@@ -107,7 +107,7 @@ public sealed partial class DataAccessor
     [Delete(typeof(DataEntity))]
     public partial ValueTask<int> DeleteDataAsync(long id);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     [SelectSingle(typeof(DataEntity))]
     public partial ValueTask<DataEntity?> QueryDataAsync(long id);
 

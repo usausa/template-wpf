@@ -170,29 +170,29 @@
                                     </MenuItem>
                                 </MenuItem>
                                 <MenuItem Header="View">
-                                    <MenuItem IsChecked="{Binding ShowStatusBar}"
-                                              Header="Status bar"
-                                              IsCheckable="True" />
-                                    <MenuItem IsChecked="{Binding WordWrap}"
-                                              Header="Word wrap"
-                                              IsCheckable="True" />
+                                    <MenuItem IsCheckable="True"
+                                              IsChecked="{Binding ShowStatusBar}"
+                                              Header="Status bar" />
+                                    <MenuItem IsCheckable="True"
+                                              IsChecked="{Binding WordWrap}"
+                                              Header="Word wrap" />
                                     <Separator />
                                     <MenuItem Header="Zoom">
                                         <MenuItem Command="{Binding ZoomCommand}"
                                                   CommandParameter="100"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding Zoom, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=100}"
-                                                  Header="100 %"
-                                                  IsCheckable="True" />
+                                                  Header="100 %" />
                                         <MenuItem Command="{Binding ZoomCommand}"
                                                   CommandParameter="125"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding Zoom, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=125}"
-                                                  Header="125 %"
-                                                  IsCheckable="True" />
+                                                  Header="125 %" />
                                         <MenuItem Command="{Binding ZoomCommand}"
                                                   CommandParameter="150"
+                                                  IsCheckable="True"
                                                   IsChecked="{Binding Zoom, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=150}"
-                                                  Header="150 %"
-                                                  IsCheckable="True" />
+                                                  Header="150 %" />
                                     </MenuItem>
                                 </MenuItem>
                             </Menu>
@@ -228,24 +228,24 @@
                                         <MenuItem Header="Sort by">
                                             <MenuItem Command="{Binding SortByCommand}"
                                                       CommandParameter="Name"
+                                                      IsCheckable="True"
                                                       IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Name}"
-                                                      Header="Name"
-                                                      IsCheckable="True" />
+                                                      Header="Name" />
                                             <MenuItem Command="{Binding SortByCommand}"
                                                       CommandParameter="Date"
+                                                      IsCheckable="True"
                                                       IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Date}"
-                                                      Header="Date"
-                                                      IsCheckable="True" />
+                                                      Header="Date" />
                                             <MenuItem Command="{Binding SortByCommand}"
                                                       CommandParameter="Size"
+                                                      IsCheckable="True"
                                                       IsChecked="{Binding SortBy, Mode=OneWay, Converter={StaticResource ParameterEqualsConverter}, ConverterParameter=Size}"
-                                                      Header="Size"
-                                                      IsCheckable="True" />
+                                                      Header="Size" />
                                         </MenuItem>
                                         <Separator />
-                                        <MenuItem IsChecked="{Binding ShowHiddenItems}"
-                                                  Header="Show hidden items"
-                                                  IsCheckable="True" />
+                                        <MenuItem IsCheckable="True"
+                                                  IsChecked="{Binding ShowHiddenItems}"
+                                                  Header="Show hidden items" />
                                     </ContextMenu>
                                 </Border.ContextMenu>
                                 <TextBlock Style="{StaticResource MenusToolbarsContextHintTextBlock}"

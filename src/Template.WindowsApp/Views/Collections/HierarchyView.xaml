@@ -132,8 +132,8 @@
                                    Text="Departments, teams and members from the view model." />
                         <StackPanel Style="{StaticResource SampleStack}">
                             <TreeView ItemsSource="{Binding Departments}"
-                                      AutomationProperties.Name="Organization"
-                                      ItemContainerStyle="{StaticResource HierarchyOrganizationTreeViewItem}">
+                                      ItemContainerStyle="{StaticResource HierarchyOrganizationTreeViewItem}"
+                                      AutomationProperties.Name="Organization">
                                 <TreeView.Resources>
                                     <HierarchicalDataTemplate ItemsSource="{Binding Teams}"
                                                               DataType="{x:Type sample:Department}">
@@ -182,8 +182,8 @@
                                    Text="Child folders are loaded when a folder is expanded." />
                         <StackPanel Style="{StaticResource SampleStack}">
                             <TreeView ItemsSource="{Binding Folders}"
-                                      AutomationProperties.Name="Folders"
-                                      ItemContainerStyle="{StaticResource HierarchyFolderTreeViewItem}">
+                                      ItemContainerStyle="{StaticResource HierarchyFolderTreeViewItem}"
+                                      AutomationProperties.Name="Folders">
                                 <TreeView.Resources>
                                     <HierarchicalDataTemplate ItemsSource="{Binding Children}"
                                                               DataType="{x:Type sample:FolderNode}">

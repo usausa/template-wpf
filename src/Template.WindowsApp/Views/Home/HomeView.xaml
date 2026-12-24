@@ -264,8 +264,8 @@
                                        Text="Favorites" />
                             <ItemsControl Style="{StaticResource HomePageItemsControl}"
                                           ItemsSource="{Binding Favorites}"
-                                          Focusable="False"
-                                          ItemsPanel="{StaticResource PageButtonPanel}">
+                                          ItemsPanel="{StaticResource PageButtonPanel}"
+                                          Focusable="False">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate DataType="{x:Type shell:NavigationItem}">
                                         <Button Style="{StaticResource HomePageButton}"
@@ -301,8 +301,8 @@
                                        Text="Recent pages" />
                             <ItemsControl Style="{StaticResource HomePageItemsControl}"
                                           ItemsSource="{Binding RecentPages}"
-                                          Focusable="False"
-                                          ItemsPanel="{StaticResource PageButtonPanel}">
+                                          ItemsPanel="{StaticResource PageButtonPanel}"
+                                          Focusable="False">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate DataType="{x:Type shell:NavigationItem}">
                                         <Button Style="{StaticResource HomePageButton}"
