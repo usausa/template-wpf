@@ -36,9 +36,9 @@
     <PackageReference Include="Usa.Smart.Data.Accessor" Version="3.6.0" />
     <PackageReference Include="Usa.Smart.Mapper" Version="1.1.0" />
     <PackageReference Include="Usa.Smart.Mvvm" Version="3.0.0" />
-    <PackageReference Include="Usa.Smart.Navigation" Version="3.23.0" />
-    <PackageReference Include="Usa.Smart.Navigation.Extensions.DependencyInjection" Version="3.23.0" />
-    <PackageReference Include="Usa.Smart.Navigation.Windows" Version="3.23.0" />
+    <PackageReference Include="Usa.Smart.Navigation" Version="3.24.0" />
+    <PackageReference Include="Usa.Smart.Navigation.Extensions.DependencyInjection" Version="3.24.0" />
+    <PackageReference Include="Usa.Smart.Navigation.Windows" Version="3.24.0" />
     <PackageReference Include="Usa.Smart.Reactive" Version="3.1.0" />
     <PackageReference Include="Usa.Smart.Windows" Version="3.2.0" />
     <PackageReference Include="Usa.Smart.Windows.Extensions" Version="3.2.0" />
