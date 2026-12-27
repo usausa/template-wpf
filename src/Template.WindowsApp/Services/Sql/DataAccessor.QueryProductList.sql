@@ -14,4 +14,7 @@ ORDER BY
     /*# sort */Code,
 /*% } */
     Code
-LIMIT /*@ limit */15 OFFSET /*@ offset */0
+LIMIT
+    /*@ limit */15
+OFFSET
+    /*@ offset */0
